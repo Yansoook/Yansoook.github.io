@@ -78,7 +78,7 @@ function educationCard(item) {
   return `<article class="education-card"><button class="education-thumb image-open" data-gallery="${e(item.id)}" aria-label="Посмотреть документ: ${e(item.title)}, ${e(item.year)}"><img src="${e(item.images[0])}" alt="${e(item.kind)}: ${e(item.title)}, ${e(item.institution)}" loading="lazy" width="600" height="450"><span class="image-expand" aria-hidden="true">↗</span></button><p class="education-year">${e(item.year)} · ${e(item.kind)}</p><h3>${e(item.title)}</h3><p class="education-institution">${e(item.institution)}</p></article>`;
 }
 try {
-  const response = await fetch('./content.json');
+  const response = await fetch('./content.json?v=20261229-2', {cache: 'no-cache'});
   if (!response.ok) throw new Error('Portfolio content unavailable');
   const data = await response.json();
   [...data.products, ...data.design, ...data.archive, ...data.education].forEach(item => galleries.set(item.id, item));
